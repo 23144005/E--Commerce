@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact | ShopEase</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#f5efe6,#e8d8c3);
+}
+/* NAVBAR */
+header{
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  animation:fadeDown 1s ease;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+nav input{
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+}
+
+.cart-btn{
+  background:#a67c52;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  color:white;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.cart-btn:hover{
+  background:white;
+  color:#3e2f2f;
+}
+/* HEADER */
+header{
+  background:#3e2f2f;
+  color:white;
+  text-align:center;
+  padding:15px;
+  font-size:22px;
+  animation:fadeDown 1s ease;
+}
+
+/* CONTAINER */
+.container{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  min-height:80vh;
+  padding:20px;
+}
+
+/* FORM CARD */
+.form-box{
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(10px);
+  padding:30px;
+  border-radius:15px;
+  width:100%;
+  max-width:400px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  animation:fadeUp 1s ease;
+}
+
+/* INPUTS */
+.form-box input,
+.form-box textarea{
+  width:100%;
+  padding:10px;
+  margin:10px 0;
+  border:none;
+  border-radius:8px;
+  outline:none;
+  background:#f5efe6;
+  transition:0.3s;
+}
+
+.form-box input:focus,
+.form-box textarea:focus{
+  transform:scale(1.03);
+  background:#fff;
+}
+
+/* BUTTON */
+button{
+  width:100%;
+  padding:10px;
+  background:#3e2f2f;
+  color:white;
+  border:none;
+  border-radius:8px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+button:hover{
+  background:#a67c52;
+  transform:scale(1.05);
+}
+
+/* TOAST */
+.toast{
+  position:fixed;
+  bottom:20px;
+  right:20px;
+  background:#3e2f2f;
+  color:white;
+  padding:10px 20px;
+  border-radius:8px;
+  opacity:0;
+  transition:0.5s;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">ShopEase Pro 🛒</div>
+  <nav>
+    <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">cart</a>
+<a href="contact.html">Contact</a>
+    <input type="text" id="search" placeholder="Search product...">
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="count">0</span>)</button>
+  </nav>
+</header>
+<header>📩 Contact Us</header>
+
+<div class="container">
+  <form class="form-box" onsubmit="handleSubmit(event)">
+    <h2 style="text-align:center;color:#3e2f2f;">Get in Touch</h2>
+
+    <input type="text" id="name" placeholder="Your Name" required>
+    <input type="email" id="email" placeholder="Your Email" required>
+    <textarea id="message" rows="4" placeholder="Your Message" required></textarea>
+
+    <button type="submit">Send Message</button>
+  </form>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+function handleSubmit(e){
+  e.preventDefault();
+
+  let name = document.getElementById("name").value.trim();
+  let email = document.getElementById("email").value.trim();
+  let message = document.getElementById("message").value.trim();
+
+  if(name === "" || email === "" || message === ""){
+    showToast("Please fill all fields ❗");
+    return;
+  }
+
+  // Success message
+  showToast("Message sent successfully ✅");
+
+  // Reset form
+  document.querySelector(".form-box").reset();
+}
+
+/* TOAST FUNCTION */
+function showToast(msg){
+  const toast = document.getElementById("toast");
+  toast.innerText = msg;
+  toast.style.opacity = "1";
+
+  setTimeout(()=>{
+    toast.style.opacity = "0";
+  },2000);
+}
+</script>
+
+</body>
+</html>

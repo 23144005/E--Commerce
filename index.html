@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShopEase Pro</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#f5efe6,#e8d8c3);
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+header{
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  animation:fadeDown 1s ease;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+nav input{
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+}
+
+.cart-btn{
+  background:#a67c52;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  color:white;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.cart-btn:hover{
+  background:white;
+  color:#3e2f2f;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:60px 20px;
+  background:linear-gradient(to right,#a67c52,#3e2f2f);
+  color:#fff;
+  animation:fadeIn 1.5s ease;
+}
+
+/* PRODUCTS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:40px;
+}
+
+.card{
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(10px);
+  border-radius:15px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.1);
+  overflow:hidden;
+  transition:0.4s;
+  animation:fadeUp 1s ease;
+  position:relative;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+
+.card img{
+  width:100%;
+  height:200px;
+  object-fit:cover;
+  transition:0.4s;
+}
+
+.card:hover img{
+  transform:scale(1.1);
+}
+
+/* OVERLAY */
+.overlay{
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background:rgba(0,0,0,0.6);
+  color:white;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  opacity:0;
+  transition:0.4s;
+}
+
+.card:hover .overlay{
+  opacity:1;
+}
+
+.card-body{
+  padding:15px;
+  text-align:center;
+}
+
+.btn{
+  background:#3e2f2f;
+  color:#fff;
+  border:none;
+  padding:8px 12px;
+  margin-top:10px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.btn:hover{
+  background:#a67c52;
+}
+
+/* CART */
+.cart{
+  position:fixed;
+  right:-350px;
+  top:0;
+  width:320px;
+  height:100%;
+  background:#fff;
+  box-shadow:-5px 0 20px rgba(0,0,0,0.3);
+  padding:20px;
+  transition:0.4s ease;
+  overflow-y:auto;
+  z-index:200;
+}
+
+.cart.active{
+  right:0;
+}
+
+.cart-item{
+  display:flex;
+  justify-content:space-between;
+  margin-bottom:12px;
+  padding:8px;
+  border-bottom:1px solid #ddd;
+  animation:fadeIn 0.5s ease;
+}
+
+.qty-btn{
+  padding:3px 6px;
+  cursor:pointer;
+  background:#ddd;
+  border:none;
+  border-radius:4px;
+}
+
+/* FOOTER */
+footer{
+  text-align:center;
+  padding:20px;
+  background:#3e2f2f;
+  color:#fff;
+}
+
+/* ANIMATIONS */
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  header{
+    flex-direction:column;
+    gap:10px;
+  }
+
+  .hero h1{
+    font-size:26px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ShopEase Pro 🛒</div>
+  <nav>
+    <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">cart</a>
+<a href="contact.html">Contact</a>
+    <input type="text" id="search" placeholder="Search product...">
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<section class="hero">
+  <h1>Modern E-Commerce Store</h1>
+  <p>Smart shopping experience 🚀</p>
+</section>
+
+<section class="products" id="products"></section>
+
+<div class="cart" id="cart">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <h3>Total: ₹<span id="total">0</span></h3>
+</div>
+
+<footer>
+  <p>© 2026 ShopEase | UI/UX Project</p>
+</footer>
+
+<script>
+const products = [
+ {id:1,name:"Phone",price:15000,img:"https://source.unsplash.com/400x300/?phone"},
+ {id:2,name:"Laptop",price:60000,img:"https://source.unsplash.com/400x300/?laptop"},
+ {id:3,name:"Headphones",price:2000,img:"https://source.unsplash.com/400x300/?headphones"},
+ {id:4,name:"Camera",price:45000,img:"https://source.unsplash.com/400x300/?camera"}
+];
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+function displayProducts(list){
+ const container=document.getElementById("products");
+ container.innerHTML="";
+ list.forEach(p=>{
+  container.innerHTML+=`
+   <div class="card">
+     <img src="${p.img}">
+     <div class="overlay">View Product</div>
+     <div class="card-body">
+       <h3>${p.name}</h3>
+       <p>₹${p.price}</p>
+       <button class="btn" onclick="addToCart(${p.id})">Add to Cart</button>
+     </div>
+   </div>`;
+ });
+}
+
+displayProducts(products);
+
+/* SEARCH */
+document.getElementById("search").addEventListener("input",e=>{
+ const value=e.target.value.toLowerCase();
+ const filtered=products.filter(p=>p.name.toLowerCase().includes(value));
+ displayProducts(filtered);
+});
+
+/* CART */
+function toggleCart(){
+ document.getElementById("cart").classList.toggle("active");
+}
+
+function addToCart(id){
+ const item=products.find(p=>p.id===id);
+ const exist=cart.find(i=>i.id===id);
+
+ if(exist){exist.qty++;}
+ else{cart.push({...item,qty:1});}
+
+ updateCart();
+}
+
+function updateCart(){
+ const cartDiv=document.getElementById("cartItems");
+ cartDiv.innerHTML="";
+ let total=0,count=0;
+
+ cart.forEach(item=>{
+  total+=item.price*item.qty;
+  count+=item.qty;
+
+  cartDiv.innerHTML+=`
+   <div class="cart-item">
+    <span>${item.name}</span>
+    <div>
+      <button class="qty-btn" onclick="changeQty(${item.id},-1)">-</button>
+      ${item.qty}
+      <button class="qty-btn" onclick="changeQty(${item.id},1)">+</button>
+      <button onclick="removeItem(${item.id})">❌</button>
+    </div>
+   </div>`;
+ });
+
+ document.getElementById("total").innerText=total;
+ document.getElementById("count").innerText=count;
+
+ localStorage.setItem("cart",JSON.stringify(cart));
+}
+
+function changeQty(id,delta){
+ const item=cart.find(i=>i.id===id);
+ item.qty+=delta;
+ if(item.qty<=0) cart=cart.filter(i=>i.id!==id);
+ updateCart();
+}
+
+function removeItem(id){
+ cart=cart.filter(i=>i.id!==id);
+ updateCart();
+}
+
+updateCart();
+</script>
+
+</body>
+</html>

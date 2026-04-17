@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cart | ShopEase</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#f5efe6,#e8d8c3);
+}
+/* NAVBAR */
+header{
+  background:rgba(0,0,0,0.85);
+  backdrop-filter:blur(10px);
+  color:#fff;
+  padding:15px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  position:sticky;
+  top:0;
+  z-index:100;
+  animation:fadeDown 1s ease;
+}
+
+.logo{
+  font-size:22px;
+  font-weight:600;
+}
+
+nav{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+nav input{
+  padding:8px;
+  border-radius:6px;
+  border:none;
+  outline:none;
+}
+
+.cart-btn{
+  background:#a67c52;
+  border:none;
+  padding:8px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  color:white;
+  transition:0.3s;
+  position:relative;
+  overflow:hidden;
+}
+
+.cart-btn:hover{
+  background:white;
+  color:#3e2f2f;
+}
+/* HEADER */
+header{
+  background:#3e2f2f;
+  color:white;
+  text-align:center;
+  padding:15px;
+  font-size:22px;
+  animation:fadeDown 1s ease;
+}
+
+/* CART CONTAINER */
+.container{
+  max-width:800px;
+  margin:40px auto;
+  padding:20px;
+}
+
+/* CARD */
+.cart-item{
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(10px);
+  padding:15px;
+  margin-bottom:15px;
+  border-radius:12px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  animation:fadeUp 0.8s ease;
+  transition:0.3s;
+}
+
+.cart-item:hover{
+  transform:scale(1.02);
+}
+
+/* BUTTON */
+.remove-btn{
+  background:#3e2f2f;
+  color:white;
+  border:none;
+  padding:6px 12px;
+  border-radius:6px;
+  cursor:pointer;
+  transition:0.3s;
+}
+
+.remove-btn:hover{
+  background:#a67c52;
+  transform:scale(1.1);
+}
+
+/* TOTAL */
+.total{
+  text-align:right;
+  font-size:20px;
+  margin-top:20px;
+  animation:fadeUp 1s ease;
+}
+
+/* EMPTY */
+.empty{
+  text-align:center;
+  margin-top:50px;
+  font-size:18px;
+  color:#555;
+  animation:fadeUp 1s ease;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+</style>
+</head>
+
+<body>
+<header>
+  <div class="logo">ShopEase Pro 🛒</div>
+  <nav>
+    <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">cart</a>
+<a href="contact.html">Contact</a>
+    <input type="text" id="search" placeholder="Search product...">
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="count">0</span>)</button>
+  </nav>
+</header>
+<header>🛒 Your Cart</header>
+
+<div class="container" id="cart"></div>
+
+<script>
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+const cartContainer = document.getElementById("cart");
+
+function renderCart(){
+  cartContainer.innerHTML = "";
+
+  if(cart.length === 0){
+    cartContainer.innerHTML = "<div class='empty'>Your cart is empty 😢</div>";
+    return;
+  }
+
+  let total = 0;
+
+  cart.forEach((item,index)=>{
+    total += item.price;
+
+    cartContainer.innerHTML += `
+      <div class="cart-item">
+        <div>
+          <h4>${item.name}</h4>
+          <p>₹${item.price}</p>
+        </div>
+        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+      </div>
+    `;
+  });
+
+  cartContainer.innerHTML += `<div class="total">Total: ₹${total}</div>`;
+}
+
+/* REMOVE ITEM */
+function removeItem(index){
+  cart.splice(index,1);
+  localStorage.setItem("cart", JSON.stringify(cart));
+  renderCart();
+}
+
+/* INITIAL LOAD */
+renderCart();
+</script>
+
+</body>
+</html>

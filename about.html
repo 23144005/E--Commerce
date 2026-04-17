@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About | ShopEase</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;600&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box;}
+
+body{
+  font-family:'Poppins',sans-serif;
+  background:linear-gradient(120deg,#f5efe6,#e8d8c3);
+  overflow-x:hidden;
+}
+
+/* NAVBAR */
+header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 40px;
+  background:#3e2f2f;
+  position:sticky;
+  top:0;
+  z-index:100;
+}
+
+.logo{
+  color:white;
+  font-size:22px;
+  font-weight:600;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 10px;
+  position:relative;
+}
+
+nav a::after{
+  content:"";
+  position:absolute;
+  width:0%;
+  height:2px;
+  background:#a67c52;
+  left:0;
+  bottom:-5px;
+  transition:0.3s;
+}
+
+nav a:hover::after{
+  width:100%;
+}
+
+/* HERO */
+.hero{
+  text-align:center;
+  padding:80px 20px;
+  color:#3e2f2f;
+  animation:fadeDown 1s ease;
+}
+
+.hero h1{
+  font-size:40px;
+  margin-bottom:10px;
+}
+
+.hero p{
+  max-width:600px;
+  margin:auto;
+}
+
+/* CARDS */
+.container{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+  gap:25px;
+  padding:40px;
+}
+
+.card{
+  background:rgba(255,255,255,0.7);
+  backdrop-filter:blur(10px);
+  padding:25px;
+  border-radius:15px;
+  text-align:center;
+  box-shadow:0 10px 20px rgba(0,0,0,0.1);
+  transition:0.4s;
+  animation:fadeUp 1s ease;
+  position:relative;
+  overflow:hidden;
+}
+
+.card:hover{
+  transform:translateY(-10px) scale(1.05);
+}
+
+/* SHINE EFFECT */
+.card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:-100%;
+  width:100%;
+  height:100%;
+  background:linear-gradient(120deg,transparent,rgba(255,255,255,0.5),transparent);
+  transition:0.6s;
+}
+
+.card:hover::before{
+  left:100%;
+}
+
+/* SECTION TITLE */
+.section-title{
+  text-align:center;
+  font-size:28px;
+  margin-top:20px;
+  color:#3e2f2f;
+}
+
+/* TEAM */
+.team{
+  display:flex;
+  justify-content:center;
+  gap:30px;
+  flex-wrap:wrap;
+  padding:40px;
+}
+
+.member{
+  text-align:center;
+  animation:fadeUp 1s ease;
+}
+
+.member img{
+  width:120px;
+  height:120px;
+  border-radius:50%;
+  margin-bottom:10px;
+  transition:0.3s;
+}
+
+.member img:hover{
+  transform:scale(1.1);
+}
+
+/* FOOTER */
+footer{
+  background:#3e2f2f;
+  color:white;
+  text-align:center;
+  padding:15px;
+}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+@keyframes fadeDown{
+  from{opacity:0; transform:translateY(-40px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .hero h1{font-size:28px;}
+  header{flex-direction:column;}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">ShopEase Pro 🛒</div>
+  <nav>
+    <a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="shop.html">Shop</a>
+<a href="cart.html">cart</a>
+<a href="contact.html">Contact</a>
+    <input type="text" id="search" placeholder="Search product...">
+    <button class="cart-btn" onclick="toggleCart()">Cart (<span id="count">0</span>)</button>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+<h1>About Us</h1>
+<p>
+ShopEase is a modern e-commerce platform providing the best deals, 
+premium products, and a smooth shopping experience.
+</p>
+</section>
+
+<!-- INFO CARDS -->
+<h2 class="section-title">Our Values</h2>
+
+<section class="container">
+<div class="card">
+<h3>Our Mission</h3>
+<p>To make shopping easy, affordable, and enjoyable for everyone.</p>
+</div>
+
+<div class="card">
+<h3>Our Vision</h3>
+<p>To become a leading global e-commerce platform.</p>
+</div>
+
+<div class="card">
+<h3>Why Choose Us?</h3>
+<p>✔ Best Prices<br>✔ Fast Delivery<br>✔ Secure Payments</p>
+</div>
+</section>
+
+</section>
+
+<footer>
+© 2026 ShopEase | All Rights Reserved
+</footer>
+
+</body>
+</html>
